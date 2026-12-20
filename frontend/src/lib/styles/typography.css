@@ -1,0 +1,56 @@
+:root {
+  /* Базовый множитель для экрана. Меняем ползунком. */
+  --scale: 1;
+
+  /* Размеры шрифтов (можно расширить при желании) */
+  --fs-xxs: calc(10px * var(--scale));
+  --fs-xs:  calc(12px * var(--scale));
+  --fs-sm:  calc(13.5px * var(--scale));
+  --fs-md:  calc(16px * var(--scale));
+  --fs-lg:  calc(20px * var(--scale));
+  --fs-xl:  calc(24px * var(--scale));
+
+  /* Межстрочные интервалы */
+  --lh-tight: 1.15;
+  --lh-normal: 1.35;
+
+  /* Горизонтальные/вертикальные промежутки */
+  --gap-xs: calc(6px * var(--scale));
+  --gap-sm: calc(8px * var(--scale));
+  --gap-md: calc(12px * var(--scale));
+
+  /* Глобальная ширина листа (как у тебя) */
+  --sheet-max-w: 1100px;
+}
+
+/* Печатные значения по умолчанию — чуть меньше и плотнее */
+@media print {
+  :root {
+    --scale: 0.85;
+
+    --lh-tight: 1.1;
+    --lh-normal: 1.25;
+
+    --gap-xs: calc(4px * var(--scale));
+    --gap-sm: calc(6px * var(--scale));
+    --gap-md: calc(8px * var(--scale));
+  }
+}
+
+/* Минимальные утилиты для удобства (если не хочешь — можно везде писать var(...) прямо в классах) */
+.text-md-var   { font-size: var(--fs-md); line-height: var(--lh-normal); }
+.text-sm-var   { font-size: var(--fs-sm); line-height: var(--lh-normal); }
+.text-xs-var   { font-size: var(--fs-xs); line-height: var(--lh-normal); }
+.text-xxs-var  { font-size: var(--fs-xxs); line-height: var(--lh-tight); }
+.text-lg-var   { font-size: var(--fs-lg); line-height: var(--lh-tight); }
+.text-xl-var   { font-size: var(--fs-xl); line-height: var(--lh-tight); }
+
+/* Уплотнение списков на принте */
+@media print {
+  .print-tight > li { padding-top: 0; padding-bottom: 0; }
+}
+
+/* Скрыть элементы управления при печати */
+@media print {
+  .print-hidden { display: none !important; }
+}

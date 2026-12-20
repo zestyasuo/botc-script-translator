@@ -1,0 +1,7 @@
+/* Подключим только при печати — ужимаем иконки/поля, уменьшаем отступы */
+@media print {
+  .print-icon-32 { width: 28px !important; height: 28px !important; }
+  .print-icon-42 { width: 34px !important; height: 34px !important; }
+
+  .print-row { border-color: rgba(120, 113, 108, 0.5) !important; } /* stone-400 */
+}

@@ -1,0 +1,1 @@
+from .jinxes import apply_all

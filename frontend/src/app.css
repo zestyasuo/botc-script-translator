@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/* ===== Дизайн-токены (можно подвинуть в одном месте) ===== */
+:root {
+  --page-pad: 12px;            /* внутренние поля секции на экране */
+  --page-bg: #faf6eb;          /* пергаментный фон (для градиента оставим tailwind-классы) */
+  --name-col: 160px;           /* ширина колонки имени */
+  --role-icon: 30px;           /* размер большой иконки роли */
+  --mini-icon: 18px;           /* размер мини-иконок */
+  --font-body: ui-serif, Georgia, "Times New Roman", serif;
+}
+
+/* можно оставить твои глобальные стили, например печать */
+@media print {
+  @page { margin: 3mm; size: A4 portrait; }
+}
+/* Глобально для печати */
+@media print {
+  @page {
+    size: A4 portrait;   /* можно A4 landscape */
+    margin: 3mm;         /* поставь 5–10 мм по вкусу */
+  }
+
+  html, body {
+    margin: 0 !important;     /* обнуляем внутренние отступы браузера */
+    padding: 0 !important;
+  }
+  .sheet { padding: 2mm !important; }
+
+  /* компактнее строки */
+  .row { padding: 5px 0; border-bottom: 1px dotted #eee; }
+
+  /* уменьшить иконки под печать */
+  .icon { width: 30px; height: 30px; }
+  .icon img { max-width: 28px; max-height: 28px; }
+  .jinxes { grid-template-columns: repeat(3, 16px); gap: 3px; }
+  .mini, .mini-ph { width: 16px; height: 16px; }
+
+  /* немного плотнее текст */
+  .sheet { font: 13.5px/1.25 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+  .print-pagebreak {
+    break-before: page;          /* новый стандарт */
+    page-break-before: always;   /* старый, для совместимости */
+  }
+}
+
+/* ===== Общие компоненты через @apply ===== */
+@layer components {
+  /* База листа (фон, шрифт, базовые отступы) — используем на всех страницах */
+  .sheet-base {
+    @apply mx-auto max-w-[1100px] px-4 py-3 text-stone-900 font-serif;
+    /* мягкий пергаментный фон */
+    background: radial-gradient(1100px 400px at 50% -100px, #faf6eb 0%, transparent 70%) no-repeat;
+  }
+  .sheet-header {
+    @apply relative flex items-end gap-4 pb-2;
+  }
+  .sheet-title {
+    @apply text-3xl font-black leading-tight tracking-wide text-stone-900 drop-shadow-[0_0_0.75px_#0002];
+  }
+  .sheet-decor-line {
+    @apply w-full h-px mb-2 bg-gradient-to-r from-stone-300 via-stone-400 to-stone-300;
+  }
+
+  /* Пилюля-заголовок секции */
+  .heading-pill {
+    @apply inline-flex items-center rounded-full border border-stone-300/70 bg-stone-100/70
+           px-3 py-0.5 text-[13px] font-semibold tracking-wide text-stone-800;
+  }
+
+  /* Ряд в таймлайне/списке ролей */
+  .timeline-item {
+    @apply grid gap-3 py-[9px] border-b border-dotted border-stone-300/70 break-inside-avoid;
+    grid-template-columns: 34px 1fr; /* слева иконка 34, справа контент */
+  }
+
+  /* Большая иконка роли */
+  .role-icon {
+    @apply flex items-center justify-center;
+    width: 34px; height: 34px;
+  }
+  .role-icon img {
+    max-width: var(--role-icon); max-height: var(--role-icon);
+    filter: grayscale(18%);
+    object-fit: contain;
+  }
+  .role-icon .ph {
+    @apply grid place-items-center rounded border border-stone-300 text-[12px] font-bold;
+    width: calc(var(--role-icon) - 2px); height: calc(var(--role-icon) - 2px);
+  }
+
+  /* Имя + стек справа */
+  .name-col-grid {
+    display: grid;
+    grid-template-columns: var(--name-col) 1fr;
+    column-gap: 0.75rem; /* gap-x-3 */
+    align-items: start;
+  }
+  .role-name {
+    @apply font-semibold text-stone-900 whitespace-normal break-words;
+  }
+  .ability-text {
+    @apply text-stone-800 text-[13px] leading-snug;
+  }
+  .flavor-text {
+    @apply mt-1 text-[12px] leading-snug text-stone-600;
+  }
+
+  /* Мини-иконки сглазов */
+  .jinx-grid {
+    @apply mt-1 grid gap-1.5;
+    grid-template-columns: repeat(3, var(--mini-icon));
+    width: calc(var(--mini-icon) * 3 + 1.5 * 2px);
+  }
+  .jinx-icon {
+    @apply inline-flex items-center justify-center;
+    width: var(--mini-icon); height: var(--mini-icon);
+  }
+  .jinx-icon img {
+    max-width: var(--mini-icon); max-height: var(--mini-icon);
+    object-fit: contain; filter: grayscale(10%);
+  }
+  .jinx-ph {
+    @apply grid place-items-center rounded border border-stone-300 text-[10px] font-bold text-stone-600;
+    width: var(--mini-icon); height: var(--mini-icon);
+  }
+}

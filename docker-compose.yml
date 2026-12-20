@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "5000:5000"
+    environment:
+      FLASK_APP: app.py
+      FLASK_ENV: development
+    networks:
+      - project
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3005:3000"
+    environment:
+      BOTC_BACKEND_URL: "http://backend:5000/api"
+    depends_on:
+      - backend
+    networks:
+      - project
+
+networks:
+  project:
+    driver: bridge

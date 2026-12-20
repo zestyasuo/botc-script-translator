@@ -1,0 +1,14 @@
+.DS_Store
+*.swp
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.env
+.env.*
+/backend/data/
+/backend/data.zip
+/backend/static_data/patches/
+/frontend/.svelte-kit/
+/frontend/build/
+/test_data/
